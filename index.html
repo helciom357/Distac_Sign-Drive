@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distac Sign&amp;Drive · Tela de teste do atendimento IA</title>
+<style>
+  :root { --azul:#001E50; --azul2:#0040C5; --fundo:#ECE5DD; --cliente:#DCF8C6; --texto:#111; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:#f2f4f8; color:var(--texto); display:flex; justify-content:center; min-height:100vh; }
+  .app { width:100%; max-width:1100px; display:grid; grid-template-columns:1fr 320px; gap:16px; padding:16px; }
+  .chat { display:flex; flex-direction:column; height:calc(100vh - 32px); border-radius:14px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,.12); background:var(--fundo); }
+  header { background:linear-gradient(135deg,var(--azul),var(--azul2)); color:#fff; padding:14px 16px; display:flex; align-items:center; gap:12px; }
+  header .av { width:40px; height:40px; border-radius:50%; background:#fff; color:var(--azul); display:grid; place-items:center; font-weight:700; }
+  header small { opacity:.8; display:block; font-size:12px; }
+  #msgs { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:6px; }
+  .b { max-width:75%; padding:8px 12px; border-radius:10px; line-height:1.4; white-space:pre-wrap; word-wrap:break-word; box-shadow:0 1px 1px rgba(0,0,0,.08); font-size:15px; }
+  .ia { background:#fff; align-self:flex-start; }
+  .cli { background:var(--cliente); align-self:flex-end; }
+  .dig { align-self:flex-start; color:#555; font-style:italic; font-size:13px; }
+  form { display:flex; gap:8px; padding:10px; background:#f0f0f0; }
+  input { flex:1; padding:12px 14px; border-radius:22px; border:1px solid #ccc; font-size:15px; outline:none; }
+  button { border:0; border-radius:22px; padding:0 18px; background:var(--azul2); color:#fff; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  aside { background:#fff; border-radius:14px; padding:16px; box-shadow:0 4px 20px rgba(0,0,0,.08); height:fit-content; }
+  aside h2 { font-size:16px; margin:0 0 10px; color:var(--azul); }
+  aside label { font-size:12px; color:#555; display:block; margin-top:8px; }
+  aside input { width:100%; border-radius:8px; padding:8px; font-size:14px; }
+  .ficha { margin-top:14px; font-size:13px; background:#f6f8fc; border-radius:8px; padding:10px; }
+  .ficha div { margin:3px 0; }
+  .st { display:inline-block; padding:2px 8px; border-radius:10px; background:#e3e9f7; color:var(--azul); font-size:12px; font-weight:600; }
+  .nova { margin-top:12px; width:100%; padding:10px; background:#fff; color:var(--azul2); border:1px solid var(--azul2); border-radius:8px; }
+  @media (max-width:800px){ .app{ grid-template-columns:1fr; } .chat{ height:80vh; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="chat">
+    <header><div class="av">VW</div><div><strong>Dani · Distac Sign&amp;Drive</strong><small>Tela de teste do atendimento IA</small></div></header>
+    <div id="msgs"></div>
+    <form id="f"><input id="t" placeholder="Digite como se fosse o cliente…" autocomplete="off"><button id="env">Enviar</button></form>
+  </section>
+  <aside>
+    <h2>Simulação do cliente</h2>
+    <label>Nome no perfil do WhatsApp (opcional)</label><input id="nome" placeholder="Ex.: Bruno">
+    <label>Telefone (opcional)</label><input id="tel" placeholder="21999999999">
+    <div class="ficha" id="ficha"><span class="st">em andamento</span><div style="margin-top:6px;color:#666">A ficha aparece aqui quando a Dani registrar o lead.</div></div>
+    <button class="nova" id="nova">Nova conversa</button>
+  </aside>
+</div>
+<script>
+const WEBHOOK = 'https://thothaassessoria.app.n8n.cloud/webhook/distac-sd-teste-web';
+const $ = id => document.getElementById(id);
+let sessionId = 'web-' + Date.now();
+const msgs = $('msgs');
+function bolha(txt, cls) {
+  const d = document.createElement('div'); d.className = 'b ' + cls;
+  d.innerHTML = txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+}
+function ficha(lead, status) {
+  const f = $('ficha');
+  if (!lead) { f.innerHTML = '<span class="st">' + (status || 'em andamento').replace('_',' ') + '</span><div style="margin-top:6px;color:#666">A ficha aparece aqui quando a Dani registrar o lead.</div>'; return; }
+  const campos = ['nome','modelo_interesse','prazo_meses','franquia_km','perfil_renda','tem_carro_hoje','urgencia','objecoes','visita_agendada','resumo'];
+  f.innerHTML = '<span class="st">' + String(lead.status || status).replace(/_/g,' ') + '</span>' +
+    campos.filter(c => lead[c]).map(c => '<div><b>' + c.replace(/_/g,' ') + ':</b> ' + String(lead[c]).replace(/</g,'&lt;') + '</div>').join('');
+}
+const espera = ms => new Promise(r => setTimeout(r, ms));
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const texto = $('t').value.trim(); if (!texto) return;
+  $('t').value = ''; $('env').disabled = true; bolha(texto, 'cli');
+  const dig = document.createElement('div'); dig.className = 'dig'; dig.textContent = 'Dani está digitando…'; msgs.appendChild(dig);
+  try {
+    const r = await fetch(WEBHOOK, { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ sessionId, mensagem: texto, nome_whatsapp: $('nome').value, telefone: $('tel').value }) });
+    const j = await r.json();
+    dig.remove();
+    for (const b of (j.baloes || [])) { bolha(b.conteudo, 'ia'); await espera(600); }
+    ficha(j.lead, j.status);
+  } catch (err) { dig.remove(); bolha('Não consegui falar com o agente agora. Tente de novo.', 'ia'); }
+  $('env').disabled = false; $('t').focus();
+});
+$('nova').onclick = () => { sessionId = 'web-' + Date.now(); msgs.innerHTML = ''; ficha(null); $('t').focus(); };
+</script>
+</body>
+</html>
