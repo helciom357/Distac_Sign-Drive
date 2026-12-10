@@ -2,86 +2,248 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Distac Sign&amp;Drive · Tela de teste do atendimento IA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign&amp;Drive Distac · Teste do atendimento IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --azul:#001E50; --azul2:#0040C5; --fundo:#ECE5DD; --cliente:#DCF8C6; --texto:#111; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:#f2f4f8; color:var(--texto); display:flex; justify-content:center; min-height:100vh; }
-  .app { width:100%; max-width:1100px; display:grid; grid-template-columns:1fr 320px; gap:16px; padding:16px; }
-  .chat { display:flex; flex-direction:column; height:calc(100vh - 32px); border-radius:14px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,.12); background:var(--fundo); }
-  header { background:linear-gradient(135deg,var(--azul),var(--azul2)); color:#fff; padding:14px 16px; display:flex; align-items:center; gap:12px; }
-  header .av { width:40px; height:40px; border-radius:50%; background:#fff; color:var(--azul); display:grid; place-items:center; font-weight:700; }
-  header small { opacity:.8; display:block; font-size:12px; }
-  #msgs { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:6px; }
-  .b { max-width:75%; padding:8px 12px; border-radius:10px; line-height:1.4; white-space:pre-wrap; word-wrap:break-word; box-shadow:0 1px 1px rgba(0,0,0,.08); font-size:15px; }
-  .ia { background:#fff; align-self:flex-start; }
-  .cli { background:var(--cliente); align-self:flex-end; }
-  .dig { align-self:flex-start; color:#555; font-style:italic; font-size:13px; }
-  form { display:flex; gap:8px; padding:10px; background:#f0f0f0; }
-  input { flex:1; padding:12px 14px; border-radius:22px; border:1px solid #ccc; font-size:15px; outline:none; }
-  button { border:0; border-radius:22px; padding:0 18px; background:var(--azul2); color:#fff; font-weight:600; cursor:pointer; }
-  button:disabled { opacity:.5; cursor:default; }
-  aside { background:#fff; border-radius:14px; padding:16px; box-shadow:0 4px 20px rgba(0,0,0,.08); height:fit-content; }
-  aside h2 { font-size:16px; margin:0 0 10px; color:var(--azul); }
-  aside label { font-size:12px; color:#555; display:block; margin-top:8px; }
-  aside input { width:100%; border-radius:8px; padding:8px; font-size:14px; }
-  .ficha { margin-top:14px; font-size:13px; background:#f6f8fc; border-radius:8px; padding:10px; }
-  .ficha div { margin:3px 0; }
-  .st { display:inline-block; padding:2px 8px; border-radius:10px; background:#e3e9f7; color:var(--azul); font-size:12px; font-weight:600; }
-  .nova { margin-top:12px; width:100%; padding:10px; background:#fff; color:var(--azul2); border:1px solid var(--azul2); border-radius:8px; }
-  @media (max-width:800px){ .app{ grid-template-columns:1fr; } .chat{ height:80vh; } }
+  :root{
+    --navy:#001E50; --navy-2:#0A2A66; --blue:#0040C5; --sky:#00B0F0;
+    --ink:#0B1426; --muted:#5B6782; --line:#E3E8F2; --card:#FFFFFF;
+    --chat-bg:#EFEAE2; --me:#D9FDD3; --ok:#1F9D55;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#00102E}
+  html,body{min-height:100%}
+  body{
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(0,176,240,.22), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(0,64,197,.35), transparent 60%),
+      linear-gradient(160deg, #00143A 0%, var(--navy) 55%, #00102E 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:32px 28px;display:grid;
+        grid-template-columns:minmax(280px,1fr) 400px minmax(280px,1fr);gap:32px;align-items:start;min-height:100vh}
+
+  /* ---------- coluna esquerda ---------- */
+  .brand{color:#fff;padding-top:8px}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;
+       text-transform:uppercase;color:#BFD4FF;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+       padding:6px 12px;border-radius:999px}
+  .tag i{width:8px;height:8px;border-radius:50%;background:#3BE07A;box-shadow:0 0 0 4px rgba(59,224,122,.18)}
+  .logo{margin:22px 0 6px;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .logo span{color:var(--sky)}
+  .sub{font-size:15px;color:#C9D6F0;font-weight:500}
+  .lead{margin-top:18px;font-size:15px;line-height:1.6;color:#AFC0E2;max-width:340px}
+  .h{margin:28px 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8EA6D6}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:inherit;font-size:13px;font-weight:500;color:#fff;background:rgba(255,255,255,.07);
+        border:1px solid rgba(255,255,255,.16);padding:8px 12px;border-radius:999px;cursor:pointer;transition:.15s}
+  .chip:hover{background:rgba(0,176,240,.18);border-color:rgba(0,176,240,.6)}
+  .fields{display:grid;gap:10px;max-width:340px}
+  .fields label{font-size:12px;color:#AFC0E2;display:grid;gap:6px}
+  .fields input{font:inherit;font-size:14px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+        border-radius:10px;padding:10px 12px;outline:none}
+  .fields input::placeholder{color:#7F92BC}
+  .fields input:focus{border-color:var(--sky);background:rgba(255,255,255,.1)}
+
+  /* ---------- celular ---------- */
+  .phone{width:400px;height:min(820px,calc(100vh - 64px));min-height:620px;background:#0B0F19;border-radius:46px;padding:12px;
+         box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08) inset;position:sticky;top:32px}
+  .screen{height:100%;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;background:var(--chat-bg);position:relative}
+  .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#0B0F19;border-radius:20px;z-index:3}
+  .bar{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:46px 16px 12px;display:flex;align-items:center;gap:12px;z-index:2}
+  .av{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
+  .who b{display:block;font-size:15px;font-weight:600}
+  .who small{font-size:12px;color:#CFE0FF}
+  .reset{margin-left:auto;font:inherit;font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:0;
+         padding:7px 11px;border-radius:999px;cursor:pointer}
+  .reset:hover{background:rgba(255,255,255,.24)}
+  #msgs{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:4px;
+        background-image:radial-gradient(rgba(0,30,80,.06) 1px,transparent 1px);background-size:18px 18px}
+  .day{align-self:center;font-size:11px;font-weight:600;color:#54656F;background:#fff;padding:5px 10px;border-radius:8px;margin:4px 0 8px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+  .b{position:relative;max-width:82%;padding:7px 10px 18px;border-radius:10px;font-size:14.5px;line-height:1.42;
+     white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.1);animation:pop .18s ease-out}
+  .b time{position:absolute;right:9px;bottom:4px;font-size:10.5px;color:#667781}
+  .ia{background:#fff;align-self:flex-start;border-top-left-radius:3px}
+  .me{background:var(--me);align-self:flex-end;border-top-right-radius:3px}
+  .ia + .ia{border-top-left-radius:10px} .me + .me{border-top-right-radius:10px}
+  .ia:not(.ia + .ia){margin-top:6px} .me:not(.me + .me){margin-top:6px}
+  .b img{display:block;max-width:100%;border-radius:8px}
+  .typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:4px;margin-top:6px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+  .typing span{width:7px;height:7px;border-radius:50%;background:#9AA5B1;animation:dot 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.15s} .typing span:nth-child(3){animation-delay:.3s}
+  .empty{margin:auto;text-align:center;color:#54656F;font-size:13px;line-height:1.5;max-width:240px;background:rgba(255,255,255,.75);padding:14px 16px;border-radius:12px}
+  form{display:flex;gap:8px;padding:8px 10px 14px;background:transparent;align-items:flex-end}
+  #t{flex:1;font:inherit;font-size:15px;border:0;border-radius:22px;padding:12px 16px;outline:none;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.08);resize:none;max-height:120px}
+  #env{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center}
+  #env:disabled{opacity:.45;cursor:default}
+  #env svg{width:20px;height:20px}
+
+  /* ---------- ficha ---------- */
+  .side{display:grid;gap:16px;padding-top:8px}
+  .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+  .card h2{font-size:15px;font-weight:700;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pill{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#EEF2FA;color:var(--muted)}
+  .pill.ok{background:#E3F6EB;color:var(--ok)} .pill.wait{background:#E6EEFF;color:var(--blue)}
+  .rows{margin-top:14px;display:grid;gap:0}
+  .row{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+  .row:first-child{border-top:0}
+  .row dt{color:var(--muted);font-weight:500}
+  .row dd{color:var(--ink);font-weight:500}
+  .row dd.ph{color:#B4BDD0;font-weight:400}
+  .resumo{margin-top:12px;font-size:13px;line-height:1.55;color:var(--ink);background:#F5F7FC;border-radius:10px;padding:12px}
+  .note{font-size:12px;line-height:1.55;color:#AFC0E2}
+  .note b{color:#fff;font-weight:600}
+
+  @keyframes pop{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+
+  @media (max-width:1180px){
+    .wrap{grid-template-columns:1fr 400px;grid-template-areas:"brand phone" "side phone";gap:28px 36px;align-content:start}
+    .brand{grid-area:brand} .phone{grid-area:phone} .side{grid-area:side;padding-top:0}
+  }
+  @media (max-width:820px){
+    .wrap{grid-template-columns:1fr;grid-template-areas:"phone" "side" "brand";padding:0;gap:0}
+    .phone{width:100%;height:100dvh;min-height:0;border-radius:0;padding:0;position:relative;top:0;order:-1;box-shadow:none}
+    .screen{border-radius:0}
+    .notch{display:none}
+    .bar{padding-top:max(14px, env(safe-area-inset-top))}
+    .brand,.side{padding:24px 20px}
+    .side{grid-template-columns:1fr}
+    .logo{font-size:32px}
+  }
 </style>
 </head>
 <body>
-<div class="app">
-  <section class="chat">
-    <header><div class="av">VW</div><div><strong>Dani · Distac Sign&amp;Drive</strong><small>Tela de teste do atendimento IA</small></div></header>
-    <div id="msgs"></div>
-    <form id="f"><input id="t" placeholder="Digite como se fosse o cliente…" autocomplete="off"><button id="env">Enviar</button></form>
+<main class="wrap">
+
+  <section class="brand">
+    <span class="tag"><i></i>Ambiente de teste</span>
+    <h1 class="logo">Sign<span>&amp;</span>Drive</h1>
+    <p class="sub">Distac Volkswagen · Atendimento IA</p>
+    <p class="lead">Converse com a Dani como se fosse um cliente no WhatsApp. Ela tira dúvidas do carro por assinatura, entende o perfil e passa a ficha pronta para o consultor.</p>
+
+    <p class="h">Comece por aqui</p>
+    <div class="chips" id="chips">
+      <button class="chip">Oi, como funciona o carro por assinatura?</button>
+      <button class="chip">Quanto custa um T-Cross por mês?</button>
+      <button class="chip">E se eu quiser devolver antes?</button>
+      <button class="chip">Quais documentos preciso?</button>
+      <button class="chip">O seguro está incluso?</button>
+      <button class="chip">Quero falar com um consultor</button>
+    </div>
+
+    <p class="h">Simular cliente</p>
+    <div class="fields">
+      <label>Nome no perfil do WhatsApp<input id="nome" placeholder="Ex.: Marcos" autocomplete="off"></label>
+      <label>Telefone (opcional)<input id="tel" placeholder="Gerado automaticamente" inputmode="tel" autocomplete="off"></label>
+    </div>
   </section>
-  <aside>
-    <h2>Simulação do cliente</h2>
-    <label>Nome no perfil do WhatsApp (opcional)</label><input id="nome" placeholder="Ex.: Bruno">
-    <label>Telefone (opcional)</label><input id="tel" placeholder="21999999999">
-    <div class="ficha" id="ficha"><span class="st">em andamento</span><div style="margin-top:6px;color:#666">A ficha aparece aqui quando a Dani registrar o lead.</div></div>
-    <button class="nova" id="nova">Nova conversa</button>
+
+  <section class="phone" aria-label="Conversa de teste">
+    <div class="screen">
+      <div class="notch"></div>
+      <header class="bar">
+        <div class="av">D</div>
+        <div class="who"><b>Dani · Distac VW</b><small id="st">online</small></div>
+        <button class="reset" id="nova" title="Começar outra conversa">Nova conversa</button>
+      </header>
+      <div id="msgs"></div>
+      <form id="f" autocomplete="off">
+        <textarea id="t" rows="1" placeholder="Mensagem"></textarea>
+        <button id="env" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.1 15 12 3.4 13.9z"/></svg></button>
+      </form>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Ficha do lead <span class="pill" id="pill">Em conversa</span></h2>
+      <dl class="rows" id="rows"></dl>
+      <div class="resumo" id="resumo" hidden></div>
+    </div>
+    <p class="note">Os leads de teste vão para a tabela <b>Distac S&amp;D - Leads</b> no n8n, com o resumo começando em <b>[TESTE]</b>. Cada “Nova conversa” é um cliente diferente.</p>
   </aside>
-</div>
+
+</main>
 <script>
 const WEBHOOK = 'https://thothaassessoria.app.n8n.cloud/webhook/distac-sd-teste-web';
 const $ = id => document.getElementById(id);
-let sessionId = 'web-' + Date.now();
-const msgs = $('msgs');
-function bolha(txt, cls) {
-  const d = document.createElement('div'); d.className = 'b ' + cls;
-  d.innerHTML = txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
+const msgs = $('msgs'), t = $('t'), env = $('env');
+const CAMPOS = [['nome','Nome'],['modelo_interesse','Modelo'],['prazo_meses','Prazo'],['franquia_km','Franquia'],
+  ['perfil_renda','Renda'],['tem_carro_hoje','Carro hoje'],['urgencia','Quando'],['visita_agendada','Visita'],['objecoes','Objeções']];
+let sessionId, ocupado = false;
+
+const hora = () => new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt = s => esc(s).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+const espera = ms => new Promise(r => setTimeout(r, ms));
+
+function bolha(conteudo, quem, tipo){
+  msgs.querySelector('.empty')?.remove();
+  const d = document.createElement('div'); d.className = 'b ' + quem;
+  d.innerHTML = (tipo === 'imagem' ? '<img src="'+esc(conteudo)+'" alt="">' : fmt(conteudo)) + '<time>'+hora()+'</time>';
   msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
 }
-function ficha(lead, status) {
-  const f = $('ficha');
-  if (!lead) { f.innerHTML = '<span class="st">' + (status || 'em andamento').replace('_',' ') + '</span><div style="margin-top:6px;color:#666">A ficha aparece aqui quando a Dani registrar o lead.</div>'; return; }
-  const campos = ['nome','modelo_interesse','prazo_meses','franquia_km','perfil_renda','tem_carro_hoje','urgencia','objecoes','visita_agendada','resumo'];
-  f.innerHTML = '<span class="st">' + String(lead.status || status).replace(/_/g,' ') + '</span>' +
-    campos.filter(c => lead[c]).map(c => '<div><b>' + c.replace(/_/g,' ') + ':</b> ' + String(lead[c]).replace(/</g,'&lt;') + '</div>').join('');
+function digitando(on){
+  $('st').textContent = on ? 'digitando…' : 'online';
+  let el = msgs.querySelector('.typing');
+  if (on && !el){ el = document.createElement('div'); el.className='typing'; el.innerHTML='<span></span><span></span><span></span>'; msgs.appendChild(el); msgs.scrollTop = msgs.scrollHeight; }
+  if (!on && el) el.remove();
 }
-const espera = ms => new Promise(r => setTimeout(r, ms));
-$('f').addEventListener('submit', async e => {
-  e.preventDefault();
-  const texto = $('t').value.trim(); if (!texto) return;
-  $('t').value = ''; $('env').disabled = true; bolha(texto, 'cli');
-  const dig = document.createElement('div'); dig.className = 'dig'; dig.textContent = 'Dani está digitando…'; msgs.appendChild(dig);
-  try {
-    const r = await fetch(WEBHOOK, { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ sessionId, mensagem: texto, nome_whatsapp: $('nome').value, telefone: $('tel').value }) });
+function ficha(lead, status){
+  const pill = $('pill');
+  const s = String((lead && lead.status) || status || 'em_andamento');
+  pill.className = 'pill' + (s === 'visita_agendada' ? ' ok' : s === 'aguardando_consultor' ? ' wait' : '');
+  pill.textContent = s === 'visita_agendada' ? 'Visita agendada' : s === 'aguardando_consultor' ? 'Aguardando consultor' : 'Em conversa';
+  $('rows').innerHTML = CAMPOS.map(([k,l]) => {
+    const v = lead && lead[k] && !/^(não informado|nenhum|nenhuma|indefinido)?$/i.test(String(lead[k]).trim()) ? lead[k] : '';
+    return '<div class="row"><dt>'+l+'</dt><dd class="'+(v?'':'ph')+'">'+(v?esc(v):'—')+'</dd></div>';
+  }).join('');
+  const r = $('resumo');
+  if (lead && lead.resumo){ r.hidden = false; r.textContent = lead.resumo; } else r.hidden = true;
+}
+function nova(){
+  sessionId = 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2,7);
+  msgs.innerHTML = '<div class="day">Hoje</div><div class="empty">Mande a primeira mensagem como cliente, ou toque numa sugestão ao lado.</div>';
+  ficha(null); t.value=''; t.focus();
+}
+async function enviar(texto){
+  texto = texto.trim(); if (!texto || ocupado) return;
+  ocupado = true; env.disabled = true; t.value=''; autosize();
+  bolha(texto, 'me'); await espera(350); digitando(true);
+  try{
+    const r = await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({sessionId, mensagem:texto, nome_whatsapp:$('nome').value.trim(), telefone:$('tel').value.trim()})});
+    if (!r.ok) throw new Error(r.status);
     const j = await r.json();
-    dig.remove();
-    for (const b of (j.baloes || [])) { bolha(b.conteudo, 'ia'); await espera(600); }
+    const baloes = j.baloes || [];
+    for (let i=0;i<baloes.length;i++){
+      if (i){ digitando(true); await espera(Math.min(1400, 350 + baloes[i].conteudo.length*12)); }
+      digitando(false); bolha(baloes[i].conteudo,'ia',baloes[i].tipo);
+    }
     ficha(j.lead, j.status);
-  } catch (err) { dig.remove(); bolha('Não consegui falar com o agente agora. Tente de novo.', 'ia'); }
-  $('env').disabled = false; $('t').focus();
-});
-$('nova').onclick = () => { sessionId = 'web-' + Date.now(); msgs.innerHTML = ''; ficha(null); $('t').focus(); };
+  }catch(e){
+    digitando(false); bolha('Não consegui falar com a Dani agora. Confira a conexão e tente de novo.','ia');
+  }
+  digitando(false); ocupado = false; env.disabled = false; t.focus();
+}
+function autosize(){ t.style.height='auto'; t.style.height=Math.min(t.scrollHeight,120)+'px'; }
+
+$('f').addEventListener('submit', e => { e.preventDefault(); enviar(t.value); });
+t.addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey){ e.preventDefault(); enviar(t.value); } });
+t.addEventListener('input', autosize);
+$('chips').addEventListener('click', e => { if (e.target.classList.contains('chip')) enviar(e.target.textContent); });
+$('nova').onclick = nova;
+nova();
 </script>
 </body>
 </html>
